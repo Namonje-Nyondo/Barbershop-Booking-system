@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaHustla Barbershop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --bg-black: #000000;
+            --card-bg: #111111;
+            --card-border: #222222;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top bar with hamburger */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 200;
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+        }
+
+        .hamburger-btn span {
+            width: 26px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .topbar .brand-title {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 16px;
+        }
+
+        /* Sidebar - hidden off-canvas by default */
+        .sidebar {
+            width: 260px;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            padding: 90px 20px 30px 20px;
+            height: 100vh;
+            position: fixed;
+            left: -280px;
+            top: 0;
+            z-index: 150;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-gold);
+            background-color: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Dimmed backdrop when sidebar is open */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 140;
+        }
+
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        .content-viewport {
+            padding: 90px 40px 40px 40px;
+            min-height: 100vh;
+            background-color: var(--bg-black);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="brand-title">DaHustla Barbershop</div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav-links">
+            <a href="http://127.0.0.1:8000/dashboard" class="nav-item">Dashboard</a>
+            <a href="http://127.0.0.1:8000/bookingManagement" class="nav-item">Bookings</a>
+            <a href="http://127.0.0.1:8000/analytics" class="nav-item">Services</a>
+                    </nav>
+    </aside>
+
+    <main class="content-viewport">
+        <style>
+    .dashboard-header {
+        margin-bottom: 35px;
+    }
+    .dashboard-header h1 {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--primary-gold);
+    }
+    .dashboard-header p {
+        margin: 5px 0 0 0;
+        color: var(--text-secondary);
+        font-size: 1rem;
+    }
+
+    /* Analytics Metric Grid */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    .metric-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 24px;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .metric-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(212, 175, 55, 0.3);
+    }
+    .metric-title {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+    }
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 5px;
+    }
+    .metric-value.gold {
+        color: var(--primary-gold);
+    }
+    .metric-trend {
+        font-size: 0.85rem;
+        color: #4CAF50;
+    }
+
+    /* Main Activity Section split */
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+    }
+    @media (max-width: 900px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+    .panel {
+        background-color: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 25px;
+    }
+    .panel h2 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--primary-gold);
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 12px;
+    }
+
+    /* Queue / Activity Items */
+    .activity-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .activity-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+    }
+    .client-details h4 {
+        margin: 0 0 5px 0;
+        color: var(--text-primary);
+    }
+    .client-details p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+    .time-badge {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary-gold);
+        background-color: rgba(212, 175, 55, 0.1);
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+</style>
+
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Live metrics and synchronization center for DaHustla Barbershop</p>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-title">Today's Revenue</div>
+        <div class="metric-value gold">K0.00</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-title">Active Bookings</div>
+        <div class="metric-value">0.00</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-title">Services Provided</div>
+        <div class="metric-value">1.00</div>
+        <div class="metric-trend">Most popular: N/A</div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Upcoming Appointments Queue</h2>
+    <div class="activity-list">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">No upcoming appointments.</p>
+            </div>
+</div>
+    <div class="panel">
+        <h2>Quick Sync</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+            Sync your service catalog, update pricing, and manage availability in real-time. Click the button below to access the service management dashboard where you can add new services, update existing ones, and ensure your offerings are always up-to-date for your customers.
+        </p>
+        <a href="http://127.0.0.1:8000/analytics" style="display: block; text-align: center; background: rgba(212, 175, 55, 0.1); color: var(--primary-gold); border: 1px solid rgba(212, 175, 55, 0.2); padding: 12px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(212, 175, 55, 0.2)'" onmouseout="this.style.background='rgba(212, 175, 55, 0.1)'">
+            Manage Catalog Services
+        </a>
+    </div>
+</div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarBackdrop').classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>

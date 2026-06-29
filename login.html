@@ -1,0 +1,403 @@
+HTTP/1.1 200 OK Host: 127.0.0.1:8000 Connection: close X-Powered-By: PHP/8.3.28 Content-Type: text/html; charset=utf-8 Cache-Control: no-cache, private Date: Wed, 17 Jun 2026 13:26:52 GMT Set-Cookie: XSRF-TOKEN=eyJpdiI6IjNuejBFZlpOWkpYTDZVZmRramhCcGc9PSIsInZhbHVlIjoiTGJ1ck5pejRrQUVnRi9JTWxjTThFOUk4S01YTGhpdmE3SVQ3R3lGTUxDdnBsUGVkNFFWbGpJT2dYOVNjbGlpWDZaVEdBL3V5R0RkQ0V4cXFUaCs2TGIxMzl4dUkzWlF5a3RicDQxb21OUW1jbStwdS9QNXJYcmdVY3VzbzRBVmIiLCJtYWMiOiJmZWIyN2JiMDdhZWNiMjg1MGIyYzhmOTUzZjU4Y2E5MDQxOWVmODEwN2EyMDg0NGY2ZTNmNTNkMzhiZTM0NWI1IiwidGFnIjoiIn0%3D;
+expires=Wed, 17 Jun 2026 15:26:52 GMT; Max-Age=7200; path=/; samesite=lax Set-Cookie: laravel-session=eyJpdiI6IlBSNkk1dmRCMElYajFGSElUWk95OFE9PSIsInZhbHVlIjoiV1libzRoQnBacjNsVDh0WmNRTUlKNnhobTRPZUxoektFZmhUbjQveDJxYlo0dW5vemZtZzlGcFVUUnlMNlcyb0Fma1lTclFrVDMrbmM3Z2FuaTV6ZXRlL1NCVnBYcnBwanV0WWJuREQ0ZVpNQUdqSDh4eGtNUWNtcnlDcjZnTjUiLCJtYWMiOiI3NTY0MWFkMThlMjRhNjRiMDcxZjMwYzA4YWFhYTA0YzhjNGM0ODQ0N2RkNTU5NTM5NzNlZTlkMDg4ZjAyMDgxIiwidGFnIjoiIn0%3D;
+expires=Wed, 17 Jun 2026 15:26:52 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Neema Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            /* Your AppTheme Specifications */
+            --primary-gold: #D4AF37;
+            --bg-black: #000000;
+            --card-bg: #111111;
+            --card-border: #222222;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .auth-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 45px 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .auth-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .auth-header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background-color: rgba(212, 175, 55, 0.02);
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-gold);
+            color: var(--bg-black);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            background-color: #e5be3b;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .auth-footer a {
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Access your premium styling panel</p>
+        </div>
+
+        <form id="authForm" method="POST" action="http://127.0.0.1:8000/login">
+            <input type="hidden" name="_token" value="uU4Bqcv8iACeSlhdxbXGDg2979VwsFg6VIIJC9vP" autocomplete="off">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Sign In
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="http://127.0.0.1:8000/register">Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        // Helper to show a non-blocking alert inside the auth container
+        function showAlert(message, type = 'danger') {
+            const container = document.querySelector('.auth-container') || document.body;
+            const el = document.createElement('div');
+            el.className = 'alert alert-' + type;
+            el.textContent = message;
+            el.style.margin = '0 0 16px 0';
+            container.insertBefore(el, container.firstChild);
+            // auto-hide after 2s with fade
+            setTimeout(function() {
+                el.style.transition = 'opacity 0.5s ease';
+                el.style.opacity = '0';
+                setTimeout(function() {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, 500);
+            }, 2000);
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async(e) => {
+            const isRegister = window.location.pathname.includes('register');
+
+            // Only intercept the submit when registering (keep login as a normal POST to create a session)
+            if (!isRegister) {
+                return; // allow normal form submit to /login so Laravel creates a session cookie
+            }
+
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const targetUrl = '/api/register';
+
+            try {
+                const response = await fetch(targetUrl, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('access_token', data.access_token);
+                    window.location.href = '/dashboard';
+                } else {
+                    showAlert(data.message || 'Authentication error. Please check your inputs.', 'danger');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Connection failure to backend server.', 'danger');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaHustla Barbershop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --primary-gold: #D4AF37;
+            --bg-black: #000000;
+            --card-bg: #111111;
+            --card-border: #222222;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Top bar with hamburger */
+        
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 200;
+        }
+        
+        .hamburger-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+        }
+        
+        .hamburger-btn span {
+            width: 26px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .topbar .brand-title {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 16px;
+        }
+        /* Sidebar - hidden off-canvas by default */
+        
+        .sidebar {
+            width: 260px;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            padding: 90px 20px 30px 20px;
+            height: 100vh;
+            position: fixed;
+            left: -280px;
+            top: 0;
+            z-index: 150;
+            transition: left 0.3s ease;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .nav-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .nav-item:hover {
+            color: var(--primary-gold);
+            background-color: rgba(212, 175, 55, 0.05);
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+        /* Dimmed backdrop when sidebar is open */
+        
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 140;
+        }
+        
+        .sidebar-backdrop.open {
+            display: block;
+        }
+        
+        .content-viewport {
+            padding: 90px 40px 40px 40px;
+            min-height: 100vh;
+            background-color: var(--bg-black);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="brand-title">DaHustla Barbershop</div>
+    </div>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav-links">
+            <a href="http://127.0.0.1:8000/dashboard" class="nav-item">Dashboard</a>
+            <a href="http://127.0.0.1:8000/bookingManagement" class="nav-item">Bookings</a>
+            <a href="http://127.0.0.1:8000/analytics" class="nav-item">Services</a>
+        </nav>
+    </aside>
+
+    <main class="content-viewport">
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarBackdrop').classList.toggle('open');
+        }
+    </script>
+
+</body>
+
+</html>

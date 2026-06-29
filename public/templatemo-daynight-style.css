@@ -1,0 +1,118 @@
+:root {
+    /* Exact Flutter AppTheme Synchronization */
+    --primary-gold: #D4AF37;
+    /* Classic DAHUSTLA Luxury Metallic Gold */
+    --bg-black: #000000;
+    /* scaffoldBackgroundColor */
+    --card-bg: #111111;
+    /* Dark Surface Card Background */
+    --card-border: #222222;
+    /* Structural boundary borders */
+    --text-secondary: #888888;
+    /* Balanced Muted Grey Text */
+    --text-primary: #FFFFFF;
+    /* Bright High-Contrast White */
+}
+
+
+/* Base Layout Framework */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-black);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+
+/* Welcome Landing Card / Container */
+
+.welcome-hero {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 50px 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 550px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.welcome-title {
+    color: var(--primary-gold);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 15px 0;
+}
+
+.welcome-tagline {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+
+/* Button Layout System */
+
+.btn-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .btn-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+.welcome-btn {
+    padding: 14px 35px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-block;
+}
+
+
+/* Solid Metallic Gold Sign In Button */
+
+.btn-login {
+    background-color: var(--primary-gold);
+    color: var(--bg-black);
+    border: 1px solid var(--primary-gold);
+}
+
+.btn-login:hover {
+    background-color: transparent;
+    color: var(--primary-gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+
+/* Sleek Stealth Border Sign Up Button */
+
+.btn-signup {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+}
+
+.btn-signup:hover {
+    border-color: var(--primary-gold);
+    color: var(--primary-gold);
+    background-color: rgba(212, 175, 55, 0.02);
+}

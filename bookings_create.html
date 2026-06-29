@@ -1,0 +1,121 @@
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.3.28
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Wed, 17 Jun 2026 14:08:01 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IndVQ3pBVXhCYUNCWjZGNzlJSEZQaGc9PSIsInZhbHVlIjoiMzNhbDBkQTZLTDdhalQ4cDA5b1pqSS8wVEdMMTJDQllHajFIL05XT1psbTFtVy9EOGh3akZaZUFJVXEydlRvcWhWOFh3eDdNVEljaC9wV2RObkVIcXpVd0RpaXZvaWE3YjZLZ01UdVppSGxPSDF5bFNjRkNrK2g1UWJ3SmpvdnEiLCJtYWMiOiJhNDE2NDZmOGUwMzc1MWU4ZDA4ZGUzZWY2MzEzODgxOGZiM2RkNDA2YTE1MGM3NmQ3NmY4MjAyODZjMzg1ZmQwIiwidGFnIjoiIn0%3D; expires=Wed, 17 Jun 2026 16:08:01 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImczcWN3SUVrSVFJR3VBd3huVFhvSXc9PSIsInZhbHVlIjoielAzaEFKTWpSZWZNZzdoU3BaSDV1MnJ4d2lIZDBLbElHcDlhbTAyTGFoSWVoQWV4bElPL1ZLV3ZhTTFUQk1ITjNQQStwV2JjcGQ1b0NOaHIxbk5TM1dnYXpNcFhKMlk1VjhlT0xoR0trcW1IbTk0THVoWVZ2MERPTW9wMEVrbjkiLCJtYWMiOiJmZjNlNTRiMDRlOTcxODI4MjViMDQwOWYzMzhiNGQwYzAyYzg4NmQ1OTkxOWJkYTcxZDBjNGE0MWQ3YTQ4Yzg3IiwidGFnIjoiIn0%3D; expires=Wed, 17 Jun 2026 16:08:01 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Appointment - Dahustla Barbershop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #000000;
+            --card-bg: #111111;
+            --primary-gold: #D4AF37;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+            --border: #222222;
+        }
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            padding: 40px;
+        }
+        .form-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+        .btn-submit {
+            background-color: var(--primary-gold);
+            color: #000;
+            border: none;
+            padding: 14px 28px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>New Appointment</h1>
+
+    <form action="http://127.0.0.1:8000/bookings/create" method="POST">
+        <input type="hidden" name="_token" value="SSVEzpWteXYYnVg5bWiOrWpaCUZh9gN3IsaPO0UO" autocomplete="off">        
+        <div class="form-group">
+            <label>Client Name</label>
+            <input type="text" name="customer_name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="customer_phone" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Service</label>
+            <select name="service_id" class="form-control" required>
+                                    <option value="13">Beard sculpting (K230.00)</option>
+                            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Appointment Date</label>
+            <input type="date" name="booking_date" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Appointment Time</label>
+            <input type="time" name="booking_time" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Schedule Session</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* =====================
+   DaHustla Color Override
+   ===================== */
+
+
+/* Base background and text */
+
+body {
+    background-color: #191b28 !important;
+    color: #ffffff !important;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    background-color: #14151f !important;
+    border-right: 1px solid #2a2b3d !important;
+}
+
+.sidebar .nav .nav-item .nav-link {
+    color: #a0a0b8 !important;
+}
+
+.sidebar .nav .nav-item .nav-link:hover,
+.sidebar .nav .nav-item.active s.nav-link {
+    color: #D4AF37 !important;
+    background-color: rgba(212, 175, 55, 0.08) !important;
+}
+
+.sidebar .nav .nav-item .nav-link i,
+.sidebar .nav .nav-item .nav-link .menu-icon i {
+    color: #a0a0b8 !important;
+}
+
+.sidebar .nav .nav-item .nav-link:hover i,
+.sidebar .nav .nav-item.active .nav-link i {
+    color: #D4AF37 !important;
+}
+
+.sidebar .nav .nav-item.nav-category .nav-link {
+    color: #555577 !important;
+}
+
+.sidebar-brand-wrapper {
+    background-color: #14151f !important;
+    border-bottom: 1px solid #2a2b3d !important;
+}
+
+
+/* Profile block in sidebar */
+
+.sidebar .nav .nav-item.profile .profile-name h5 {
+    color: #ffffff !important;
+}
+
+.sidebar .nav .nav-item.profile .profile-name span {
+    color: #a0a0b8 !important;
+}
+
+
+/* Navbar / topbar */
+
+.navbar {
+    background-color: #14151f !important;
+    border-bottom: 1px solid #2a2b3d !important;
+}
+
+.navbar .navbar-menu-wrapper {
+    background-color: #14151f !important;
+    border-left: 1px solid #2a2b3d !important;
+}
+
+.navbar .navbar-menu-wrapper .navbar-toggler {
+    color: #a0a0b8 !important;
+}
+
+.navbar .navbar-profile-name {
+    color: #a0a0b8 !important;
+}
+
+.navbar .nav-item .nav-link {
+    color: #a0a0b8 !important;
+}
+
+
+/* Cards */
+
+.card {
+    background-color: #1e1f2e !important;
+    border: 1px solid #2a2b3d !important;
+    color: #ffffff !important;
+}
+
+.card .card-title {
+    color: #ffffff !important;
+}
+
+.card-body h3,
+.card-body h4,
+.card-body h5,
+.card-body h6 {
+    color: #ffffff !important;
+}
+
+
+/* Main panel background */
+
+.main-panel {
+    background-color: #191b28 !important;
+}
+
+.content-wrapper {
+    background-color: #191b28 !important;
+}
+
+
+/* Tables */
+
+.table {
+    color: #ffffff !important;
+}
+
+.table thead th {
+    border-bottom: 1px solid #2a2b3d !important;
+    color: #a0a0b8 !important;
+}
+
+.table td,
+.table th {
+    border-top: 1px solid #2a2b3d !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(212, 175, 55, 0.05) !important;
+    color: #ffffff !important;
+}
+
+
+/* Form controls */
+
+.form-control,
+.form-select {
+    background-color: #14151f !important;
+    border: 1px solid #2a2b3d !important;
+    color: #ffffff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #14151f !important;
+    border-color: #D4AF37 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15) !important;
+}
+
+.form-control::placeholder {
+    color: #555577 !important;
+}
+
+select.form-control option,
+.form-select option {
+    background-color: #1e1f2e !important;
+    color: #ffffff !important;
+}
+
+
+/* Dropdowns */
+
+.dropdown-menu {
+    background-color: #1e1f2e !important;
+    border: 1px solid #2a2b3d !important;
+}
+
+.dropdown-item {
+    color: #a0a0b8 !important;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(212, 175, 55, 0.08) !important;
+    color: #D4AF37 !important;
+}
+
+.dropdown-divider {
+    border-top: 1px solid #2a2b3d !important;
+}
+
+
+/* Buttons — keep success as gold */
+
+.btn-success {
+    background-color: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+    color: #000000 !important;
+}
+
+.btn-success:hover {
+    background-color: #b8962e !important;
+    border-color: #b8962e !important;
+    color: #000000 !important;
+}
+
+.btn-outline-success {
+    border-color: #D4AF37 !important;
+    color: #D4AF37 !important;
+}
+
+.btn-outline-success:hover {
+    background-color: #D4AF37 !important;
+    color: #000000 !important;
+}
+
+
+/* Badges */
+
+.badge-warning {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    color: #FFC107 !important;
+    border: 1px solid rgba(255, 193, 7, 0.3) !important;
+}
+
+.badge-success {
+    background-color: rgba(0, 230, 118, 0.15) !important;
+    color: #00E676 !important;
+    border: 1px solid rgba(0, 230, 118, 0.3) !important;
+}
+
+.badge-info {
+    background-color: rgba(41, 121, 255, 0.15) !important;
+    color: #2979FF !important;
+    border: 1px solid rgba(41, 121, 255, 0.3) !important;
+}
+
+.badge-danger {
+    background-color: rgba(255, 82, 82, 0.15) !important;
+    color: #FF5252 !important;
+    border: 1px solid rgba(255, 82, 82, 0.3) !important;
+}
+
+
+/* Footer */
+
+.footer {
+    background-color: #14151f !important;
+    border-top: 1px solid #2a2b3d !important;
+    color: #a0a0b8 !important;
+}
+
+.footer a {
+    color: #D4AF37 !important;
+}
+
+
+/* Text helpers */
+
+.text-muted {
+    color: #a0a0b8 !important;
+}
+
+
+/* Preview list items (dashboard appointments) */
+
+.preview-item {
+    border-bottom: 1px solid #2a2b3d !important;
+}
+
+.preview-subject {
+    color: #ffffff !important;
+}
+
+
+/* Icon boxes on stat cards */
+
+.icon-box-success {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+}
+
+.icon-box-success .icon-item {
+    color: #D4AF37 !important;
+}
+
+.icon-box-warning {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+}
+
+.icon-box-info {
+    background-color: rgba(41, 121, 255, 0.15) !important;
+}
+
+
+/* Alerts */
+
+s .alert-danger {
+    background-color: rgba(255, 82, 82, 0.1) !important;
+    border-color: rgba(255, 82, 82, 0.3) !important;
+    color: #FF5252 !important;
+}
+
+.alert-success {
+    background-color: rgba(0, 230, 118, 0.1) !important;
+    border-color: rgba(0, 230, 118, 0.3) !important;
+    color: #00E676 !important;
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #14151f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2b3d;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+}
