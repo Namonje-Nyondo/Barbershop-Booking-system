@@ -8,18 +8,16 @@ use Illuminate\Http\Request;
 
 class BookingsWebController extends Controller
 {
-    public function index(Request $request)
-    {
-        $statusFilter = $request->query('status');
+public function index(Request $request)
+{
+    $statusFilter = $request->query('status');
+    $query = Booking::with('service')
+        ->when($statusFilter && $statusFilter !== 'All', function ($query) use ($statusFilter) {
+            return $query->where('status', '=', $statusFilter);
+        })
+        ->latest();
 
-        $query = Booking::with('service')
-            ->when($statusFilter && $statusFilter !== 'All', function ($query) use ($statusFilter) {
-                // use explicit operator to avoid any ambiguity
-                return $query->where('status', '=', $statusFilter);
-            })
-            ->latest();
-
-        $bookings = $query->get();
+    $bookings = $query->paginate()->withQueryString();
 
     $statusCounts = Booking::selectRaw('status, count(*) as total')
         ->groupBy('status')
@@ -27,8 +25,8 @@ class BookingsWebController extends Controller
         ->toArray();
 
     $counts = [
-        'All' => Booking::count(),
-        'Pending' => $statusCounts['Pending'] ?? 0,
+        'All'       => Booking::count(),
+        'Pending'   => $statusCounts['Pending'] ?? 0,
         'Confirmed' => $statusCounts['Confirmed'] ?? 0,
         'Completed' => $statusCounts['Completed'] ?? 0,
         'Cancelled' => $statusCounts['Cancelled'] ?? 0,
@@ -64,18 +62,17 @@ public function create()
 public function store(Request $request)
 {
     $validated = $request->validate([
-        'customer_name' => 'required|string|max:100',
-        'customer_phone' => 'required|string|max:20',
-        'customer_email' => 'nullable|email|max:255',
-        'service_id' => 'required|exists:services,id',
-        'booking_date' => 'required|date',
-        'booking_time' => 'required',
-        'notes' => 'nullable|string',
-    ]);
-
-    $validated['status'] = 'Pending';
-
-    Booking::create($validated);
+    'customer_name'   => 'required|string|max:100',
+    'customer_phone'  => 'required|string|max:20',
+    'customer_email'  => 'nullable|email|max:255',
+    'service_id'      => 'required|exists:services,id',
+    'booking_date'    => 'required|date',
+    'booking_time'    => 'required',
+    'notes'           => 'nullable|string',
+    'payment_method'  => 'required|in:momo,cash',
+]);
+$validated['status'] = 'Pending';
+Booking::create($validated);
 
     return redirect('/bookingManagement')->with('success', 'Appointment successfully created!');
 }

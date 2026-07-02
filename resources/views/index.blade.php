@@ -99,7 +99,16 @@
                   <div class="preview-item-content d-sm-flex flex-grow">
                     <div class="flex-grow">
                       <h6 class="preview-subject">{{ $appointment->customer_name }}</h6>
-                      <p class="text-muted mb-0">{{ $appointment->service->service_name ?? 'N/A' }}</p>
+                      <p class="text-muted mb-0">
+                        {{ $appointment->service->service_name ?? 'N/A' }}
+                        @if($appointment->payment_method === 'cash')
+                          <span class="badge badge-secondary ml-1">Pay at Shop</span>
+                        @elseif($appointment->payment_status === 'paid')
+                          <span class="badge badge-success ml-1">Paid</span>
+                        @else
+                          <span class="badge badge-warning ml-1">Payment Pending</span>
+                        @endif
+                      </p>
                     </div>
                     <div class="mr-auto text-sm-right pt-2 pt-sm-0">
                       <p class="text-muted mb-0">{{ \Carbon\Carbon::parse($appointment->booking_date)->format('M j, Y') }}</p>

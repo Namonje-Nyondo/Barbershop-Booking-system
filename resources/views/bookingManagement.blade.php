@@ -108,6 +108,14 @@
             </tbody>
           </table>
         </div>
+
+        {{-- Pagination links: requires $bookings to come from ->paginate() in the controller,
+             not ->get(). withQueryString() on the controller side keeps the active
+             status filter (?status=Pending etc.) intact across page clicks. --}}
+        <div class="d-flex justify-content-center mt-4">
+          {{ $bookings->links() }}
+        </div>
+
       </div>
     </div>
   </div>
